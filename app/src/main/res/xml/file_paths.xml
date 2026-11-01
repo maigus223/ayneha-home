@@ -3,4 +3,6 @@
      Copyright (C) 2026 MAIGUS -->
 <paths>
     <cache-path name="partage" path="partage/" />
+    <!-- Mise à jour de l'application depuis ayneha.org : APK téléchargé dans cacheDir/maj -->
+    <cache-path name="maj" path="maj/" />
 </paths>

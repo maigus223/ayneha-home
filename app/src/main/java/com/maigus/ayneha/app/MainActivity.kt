@@ -35,6 +35,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import androidx.core.content.res.ResourcesCompat
 import androidx.webkit.WebViewAssetLoader
 import kotlinx.coroutines.launch
 import java.io.File
@@ -43,6 +44,11 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var swipeRefresh: SwipeRefreshLayout
+
+    /** Mise à jour de l'application depuis ayneha.org (voir MiseAJourUi.kt). Le geste
+     *  « tirer vers le bas » existe déjà (mise à jour du site) : il vérifie aussi
+     *  l'application, et la fenêtre ne s'ouvre que si une nouvelle version existe. */
+    private lateinit var maj: MiseAJourUi
     private lateinit var progressBar: ProgressBar
     private lateinit var assetLoader: WebViewAssetLoader
 
@@ -78,6 +84,15 @@ class MainActivity : AppCompatActivity() {
                 WebViewAssetLoader.InternalStoragePathHandler(this, SiteRepository.localSiteDir(this))
             )
             .build()
+
+        maj = MiseAJourUi(
+            this,
+            accent = resources.getColor(R.color.ayneha_primary, theme),
+            fond = resources.getColor(R.color.ayneha_bg, theme),
+            encre = resources.getColor(R.color.ayneha_text, theme),
+            police = ResourcesCompat.getFont(this, R.font.ayneha_pro),
+            geste = false
+        )
 
         setupWebView()
         setupSwipeRefresh()
@@ -319,6 +334,7 @@ class MainActivity : AppCompatActivity() {
         )
         swipeRefresh.setOnRefreshListener {
             if (isNetworkAvailable()) {
+                maj.verifier(discret = true)   // nouvelle version de l'application ?
                 lifecycleScope.launch {
                     attemptBackgroundUpdate(showToastOnSuccess = true, showToastOnFailure = true)
                     swipeRefresh.isRefreshing = false
@@ -421,5 +437,10 @@ class MainActivity : AppCompatActivity() {
         webView.stopLoading()
         webView.destroy()
         super.onDestroy()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::maj.isInitialized) maj.surReprise()
     }
 }
