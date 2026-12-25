@@ -4,19 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Horloge et calendrier AYNEHA</title>
-<meta name="description" content="L&#x27;heure, le jour, le mois et l&#x27;année songhay affichés en direct en écriture AYNEHA, avec un calendrier à parcourir mois par mois.">
+<meta name="description" content="L&#x27;heure, le jour et la date du calendrier lunaire songhay en direct en écriture AYNEHA, avec le calendrier grégorien, la lune du jour et une veilleuse.">
 <meta name="author" content="Mahamadou Issiaka MAIGA (MAIGUS)">
 <meta name="theme-color" content="#0E1A30">
-<link rel="canonical" href="https://ayneha-songhay.github.io/horloge.html">
-<link rel="alternate" hreflang="fr" href="https://ayneha-songhay.github.io/horloge.html">
-<link rel="alternate" hreflang="en" href="https://ayneha-songhay.github.io/en/horloge.html">
-<link rel="alternate" hreflang="x-default" href="https://ayneha-songhay.github.io/horloge.html">
+<link rel="canonical" href="https://ayneha.org/horloge.html">
+<link rel="alternate" hreflang="fr" href="https://ayneha.org/horloge.html">
+<link rel="alternate" hreflang="en" href="https://ayneha.org/en/horloge.html">
+<link rel="alternate" hreflang="x-default" href="https://ayneha.org/horloge.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AYNEHA">
 <meta property="og:title" content="Horloge et calendrier AYNEHA">
-<meta property="og:description" content="L&#x27;heure, le jour, le mois et l&#x27;année songhay affichés en direct en écriture AYNEHA, avec un calendrier à parcourir mois par mois.">
-<meta property="og:url" content="https://ayneha-songhay.github.io/horloge.html">
-<meta property="og:image" content="https://ayneha-songhay.github.io/assets/img/apercu.png">
+<meta property="og:description" content="L&#x27;heure, le jour et la date du calendrier lunaire songhay en direct en écriture AYNEHA, avec le calendrier grégorien, la lune du jour et une veilleuse.">
+<meta property="og:url" content="https://ayneha.org/horloge.html">
+<meta property="og:image" content="https://ayneha.org/assets/img/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -24,8 +26,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261017180225">
-<script src="assets/js/essai.js?v=20261017180225"></script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261225102502">
+
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -43,7 +45,7 @@
         <li><a href="quiz.html">Quiz</a></li>
         <li><a href="applications.html">Applications</a></li>
         <li><a href="outils.html" aria-current="page">Outils en ligne</a></li>
-        <li><a href="education.html">Enseigner l'AYNEHA</a></li>
+        <li><a href="education.html">Enseigner AYNEHA</a></li>
         <li><a href="galerie.html">Galerie</a></li>
         <li><a href="lexique.html">Lexique</a></li>
         <li><a href="ressources.html">Ressources</a></li>
@@ -56,28 +58,119 @@
 <section class="outil-tete">
   <div class="wrap">
     <h1>Horloge et calendrier</h1>
-    <p>L'heure de votre appareil, le jour, le mois et l'année songhay, entièrement en AYNEHA, sans aucun caractère latin. Les chiffres se lisent de droite à gauche.</p>
+    <p class="doux">Version 2.2.3</p>
+    <p class="petit compteur" data-compteur-outil="horloge" data-mot="Ouverte" hidden></p>
+    <p>L'heure de votre appareil, le jour, la lune et la date du calendrier lunaire songhay, avec le calendrier grégorien, entièrement en AYNEHA. Tout se lit de droite à gauche.</p>
   </div>
 </section>
 
 <section class="section-serree">
   <div class="wrap">
-    <div class="tablette horloge" style="max-width:720px;margin:0 auto">
-      <p class="ay petit-libelle" data-libelle="heure" style="font-size:1.6rem;margin:0"></p>
-      <p class="ay horloge-heure" data-horloge="heure" aria-live="off"></p>
-      <div class="horloge-ligne">
-        <div><span class="ay" data-libelle="jour" style="font-size:1.3rem"></span><span class="ay" data-horloge="jour"></span></div>
-        <div><span class="ay" data-libelle="mois" style="font-size:1.3rem"></span><span class="ay" data-horloge="mois"></span></div>
-        <div><span class="ay" data-horloge="annee"></span></div>
-      </div>
-      <div class="cal" data-calendrier>
-        <div class="cal-tete">
-          <button type="button" data-cal-suiv aria-label="Mois suivant">&#8249;</button>
-          <p class="ay" data-cal-titre style="margin:0"></p>
-          <button type="button" data-cal-prec aria-label="Mois précédent">&#8250;</button>
+    <div id="hz">
+    <div class="hz-bar" id="bar">
+      <span class="hz-ico" id="btnToday" role="button" aria-label="Revenir à aujourd'hui" title="Revenir à aujourd'hui"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2" fill="currentColor"/></svg></span>
+      <span class="hz-ico" id="btnDial" role="button" aria-label="Cadran à aiguilles" title="Cadran à aiguilles"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+      <span class="hz-ico" id="btnNight" role="button" aria-label="Veilleuse plein écran" title="Veilleuse plein écran"><svg viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/></svg></span>
+      <span class="hz-ico" id="btnShare" role="button" aria-label="Partager en image" title="Partager en image"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></span>
+      <span class="hz-ico" id="btnPlace" role="button" aria-label="Localisation : coucher du soleil à ma position" title="Localisation : coucher du soleil à ma position"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span>
+      <span class="hz-ico" id="btnConv" role="button" aria-label="Convertir une date" title="Convertir une date"><svg viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span>
+      <span class="hz-ico" id="btnAdjust" role="button" aria-label="Régler le début du mois lunaire" title="Régler le début du mois lunaire"><svg viewBox="0 0 24 24"><path d="M15.5 4.5A8 8 0 1 0 15.5 19.5A6.5 6.5 0 0 1 15.5 4.5z"/><path d="M19 9v6M16 12h6"/></svg></span>
+      <span class="hz-ico hz-warn" id="btnBattery" role="button" aria-label="Batterie" title="Batterie" style="display:none"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10l3 4M10 10l-3 4"/></svg></span>
+      <span class="hz-grow"></span>
+    </div>
+
+    <main class="hz-panel" id="panel">
+      <section class="hz-info" id="info">
+        <div class="hz-lbl" id="lblGuuru"></div>
+        <div class="hz-clock" id="clock"></div>
+        <svg class="hz-dial" id="dial" viewBox="0 0 200 200" aria-hidden="true"></svg>
+
+        <div class="hz-hr"></div>
+
+        <div class="hz-row2">
+          <div>
+            <div class="hz-lbl" id="lblHan"></div>
+            <div class="hz-val" id="dayName"></div>
+          </div>
+          <div class="hz-vline"></div>
+          <div>
+            <div class="hz-lbl" id="lblHado"></div>
+            <svg class="hz-moon" id="moonToday" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          </div>
         </div>
-        <div class="cal-grille" data-cal-grille></div>
+
+        <div class="hz-hr"></div>
+
+        <div class="hz-lbl" id="lblHadu"></div>
+        <div class="hz-lunar" id="lunarDate"></div>
+        <div class="hz-lbl" id="lblJiiri" style="margin-top:0.7rem"></div>
+        <div class="hz-year" id="lunarYear"></div>
+        <div class="hz-greg" id="gregDate"></div>
+        <div class="hz-ordre" id="ordreMain"></div>
+        <div class="hz-ram-box" id="ramBox"></div>
+      </section>
+
+      <section class="hz-cal" id="cal">
+        <div class="hz-cal-head">
+          <span class="hz-nav" id="prevMonth" role="button" aria-label="Mois précédent" title="Mois précédent"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
+          <div class="hz-cal-titles">
+            <div class="hz-cal-greg" id="calGreg"></div>
+            <div class="hz-cal-lunar" id="calLunar"></div>
+          </div>
+          <span class="hz-nav" id="nextMonth" role="button" aria-label="Mois suivant" title="Mois suivant"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span>
+        </div>
+        <div class="hz-grid" id="weekdays"></div>
+        <div class="hz-grid" id="days"></div>
+      </section>
+    </main>
+
+
+
+    <!-- Détail d'un jour -->
+    <div class="hz-sheet-bg" id="daySheetBg">
+      <div class="hz-sheet" id="daySheet">
+        <div class="hz-mid" id="dsDayName"></div>
+        <div class="hz-big" id="dsLunar"></div>
+        <div class="hz-mid" id="dsYear"></div>
+        <svg class="hz-moon" id="dsMoon" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div class="hz-small" id="dsGreg"></div>
+        <div class="hz-ordre" id="ordreSheet"></div>
+        <div class="hz-fetes" id="dsFetes"></div>
       </div>
+    </div>
+
+    <!-- Convertisseur de dates -->
+    <div class="hz-sheet-bg" id="convSheetBg">
+      <div class="hz-sheet hz-conv">
+        <div class="hz-conv-tabs"><span class="hz-conv-tab hz-on" id="convTabG" role="button"></span><span class="hz-conv-tab" id="convTabL" role="button"></span></div>
+        <div class="hz-conv-g" id="convG"><input type="date" id="convDate" min="1900-01-01" max="2200-12-31"></div>
+        <div class="hz-conv-l" id="convL" style="display:none">
+          <div class="hz-conv-pas" data-champ="d"><span class="hz-ico" data-pas="-1" role="button">-</span><span class="hz-conv-val" id="convLD"></span><span class="hz-ico" data-pas="1" role="button">+</span></div>
+          <div class="hz-conv-pas" data-champ="m"><span class="hz-ico" data-pas="-1" role="button">-</span><span class="hz-conv-val" id="convLM"></span><span class="hz-ico" data-pas="1" role="button">+</span></div>
+          <div class="hz-conv-pas" data-champ="y"><span class="hz-ico" data-pas="-10" role="button">-10</span><span class="hz-ico" data-pas="-1" role="button">-</span><span class="hz-conv-val" id="convLY"></span><span class="hz-ico" data-pas="1" role="button">+</span><span class="hz-ico" data-pas="10" role="button">+10</span></div>
+        </div>
+        <div class="hz-conv-res" id="convRes"></div>
+      </div>
+    </div>
+
+    <!-- Réglage du début de mois lunaire (+/- jours) -->
+    <div class="hz-sheet-bg" id="adjSheetBg">
+      <div class="hz-sheet">
+        <div class="hz-lbl" id="adjLbl"></div>
+        <div class="hz-big" id="adjPreview"></div>
+        <div class="hz-adj">
+          <span class="hz-ico" id="adjPlus" role="button" aria-label="Un jour de plus" title="Un jour de plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span class="hz-num" id="adjNum"></span>
+          <span class="hz-ico" id="adjMinus" role="button" aria-label="Un jour de moins" title="Un jour de moins"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode veille de nuit -->
+    <div class="hz-night" id="night">
+      <div class="hz-n-time" id="nTime"></div>
+      <div class="hz-n-date"><span id="nDay"></span><svg class="hz-moon" id="nMoon" viewBox="0 0 100 100" aria-hidden="true"></svg><span id="nLunar"></span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -88,15 +181,27 @@
       <h2>Lire l'horloge</h2>
       <ul>
         <li>En haut, l'heure : heures, minutes et secondes, de droite à gauche.</li>
-        <li>Dessous, le nom du jour, le nom du mois et l'année songhay.</li>
-        <li>L'année songhay s'obtient en ajoutant 2001 à l'année grégorienne : 2026 + 2001 = 4027, qui s'écrit <span class="ay ay-inline" role="img" aria-label="4027">􏾀􏽼􏽾􏾃</span>.</li>
-        <li>Le calendrier commence par le dimanche, à droite. Le jour d'aujourd'hui est en orange.</li>
+        <li>Dessous, le jour de la semaine et la lune du jour, puis la date lunaire songhay : le mois, le jour et l'année lunaire.</li>
+        <li>Une petite lune marque les dates lunaires songhay, un petit soleil les dates grégoriennes. La date lunaire suit l'ordre songhay : le mois, puis le jour. La dernière ligne donne la date grégorienne au format européen : le jour, puis le mois, puis l'année, en chiffres AYNEHA. Juste dessous, un rappel indique cet ordre de lecture (jour / mois / année).</li>
+        <li>Le calendrier suit le mois lunaire songhay : le jour lunaire en grand, le jour grégorien en petit, en orange. Sous le nom du mois, les mois grégoriens qui le chevauchent.</li>
+        <li>La semaine commence le samedi, à droite, et finit le vendredi : ces deux jours chômés sont teintés. Le jour lunaire change au coucher du soleil, là où vous êtes : par défaut pour la grande ville de votre fuseau horaire, ou à votre position exacte avec le bouton Localisation.</li>
+        <li>Les pastilles des jours de fête : orange pour les fêtes d'indépendance des pays où vivent des communautés songhay (drapeau et nom du pays en AYNEHA), blanche pour les fêtes officielles du Mali, verte pour les fêtes religieuses, violette pour chaque jour du Ramadan (elle devient plus claire au coucher du soleil, à la rupture du jeûne).</li>
+        <li>Pendant le Ramadan, sous la date : l'heure de fin du sahur (aube) et l'heure de rupture du jeûne (coucher du soleil), calculées là où vous êtes.</li>
+        <li>Touchez un jour du calendrier pour afficher sa date complète et sa lune.</li>
       </ul>
-      <p class="doux">Cette horloge suit le calendrier grégorien. Une version en calendrier lunaire songhay est prévue.</p>
     </div>
     <div class="encadre">
-      <h3>Sur votre téléphone</h3>
-      <p class="doux">L'application AYNEHA Horloge affiche cette horloge sur Android, avec des widgets pour l'écran d'accueil.</p>
+      <h3>Les boutons</h3>
+      <ul class="doux">
+        <li><strong>Aujourd'hui</strong> (calendrier) : revenir au mois en cours.</li>
+        <li><strong>Cadran</strong> (horloge) : passer des chiffres au cadran à aiguilles.</li>
+        <li><strong>Veilleuse</strong> (lit) : l'heure en plein écran pour la nuit ; touchez l'écran pour en sortir.</li>
+        <li><strong>Partager</strong> : créer une image de la date du jour.</li>
+        <li><strong>Convertir</strong> (flèches) : trouver la date songhay d'une date grégorienne (naissance, mariage...), ou l'inverse.</li>
+        <li><strong>Localisation</strong> (épingle) : calculer le coucher du soleil à votre position. Votre navigateur vous demande l'autorisation ; la position est arrondie, gardée sur votre appareil et jamais envoyée. Le bouton devient orange quand elle est utilisée.</li>
+        <li><strong>Réglage</strong> (lune) : avancer ou reculer de un ou deux jours le début du mois lunaire, si la lune est vue un autre jour.</li>
+      </ul>
+      <p class="doux">L'application AYNEHA Horloge affiche aussi cette horloge sur Android, avec des widgets pour l'écran d'accueil.</p>
       <div class="boutons">
         <a class="btn" href="ayneha-horloge.html">Voir AYNEHA Horloge</a>
       </div>
@@ -124,13 +229,16 @@
           <li><a href="applications.html">Applications</a></li>
           <li><a href="lexique.html">Lexique</a></li>
           <li><a href="ressources.html">Ressources</a></li>
-          <li><a href="education.html">Enseigner l'AYNEHA</a></li>
+          <li><a href="ecritures-afrique.html">Les écritures d'Afrique de l'Ouest</a></li>
+          <li><a href="education.html">Enseigner AYNEHA</a></li>
         </ul>
       </div>
       <div>
         <h2>Outils en ligne</h2>
         <ul>
-          <li><a href="convertisseur.html">Transcripteur latin → AYNEHA</a></li>
+          <li><a href="convertisseur.html">Transcripteur latin ⇄ AYNEHA</a></li>
+          <li><a href="editeur.html">Éditeur de texte</a></li>
+          <li><a href="dico.html">Dictionnaire</a></li>
           <li><a href="clavier.html">Clavier</a></li>
           <li><a href="calculatrice.html">Calculatrice</a></li>
           <li><a href="nombres.html">Convertisseur de nombres</a></li>
@@ -147,16 +255,18 @@
           <li><a href="apropos.html#soutenir">Soutenir le projet</a></li>
           <li><a href="avis.html?depuis=horloge.html">Donner mon avis</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
         </ul>
       </div>
       <div>
         <h2>Suivre AYNEHA</h2>
         <ul>
-          <li><a href="https://aynehasonghay.blogspot.com" rel="noopener">Blog</a></li>
-          <li><a href="https://www.tiktok.com/@ayneha.songhay" rel="noopener">TikTok</a></li>
-          <li><a href="https://www.facebook.com/ayneha.songhay/" rel="noopener">Facebook</a></li>
-          <li><a href="https://x.com/ayneha_songhay" rel="noopener">X</a></li>
-          <li><a href="https://whatsapp.com/channel/0029Vb8zu22HgZWfGLpgAA2U" rel="noopener">Chaîne WhatsApp</a></li>
+          <li><a href="https://aynehasonghay.blogspot.com" rel="noopener" target="_blank">Blog</a></li>
+          <li><a href="https://www.tiktok.com/@ayneha.songhay" rel="noopener" target="_blank">TikTok</a></li>
+          <li><a href="https://www.facebook.com/ayneha.songhay/" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="https://x.com/ayneha_songhay" rel="noopener" target="_blank">X</a></li>
+          <li><a href="https://whatsapp.com/channel/0029Vb8zu22HgZWfGLpgAA2U" rel="noopener" target="_blank">Chaîne WhatsApp</a></li>
+          <li><a href="https://www.reddit.com/r/AYNEHA/" rel="noopener" target="_blank">Reddit</a></li>
         </ul>
       </div>
     </div>
@@ -167,8 +277,45 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261017180225"></script>
+<script src="assets/js/site.js?v=20261225102502"></script>
 <script src="assets/js/ayneha.js"></script>
-<script src="assets/js/horloge.js"></script>
+<script src="assets/js/horloge-page.js"></script>
+<!-- ouvertures --><script>/* Nombre d'ouvertures de l'outil : envoie seulement son nom, une fois par jour et par appareil.
+   Sans connexion, l'ouverture attend sur l'appareil. Aucun cookie, aucune information personnelle. */
+(function (outil, adresse) {
+  if (location.hostname !== "ayneha.org" || navigator.webdriver || !window.fetch) { return; }
+  var CLE = "ayneha-ouvertures", enCours = false;
+  function lire() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(CLE)); } catch (e) { d = null; }
+    return d && d.jours && d.attente ? d : { jours: {}, attente: {} };
+  }
+  function garder(d) { try { localStorage.setItem(CLE, JSON.stringify(d)); return true; } catch (e) { return false; } }
+  function envoyer() {
+    var a = lire().attente;
+    if (enCours || navigator.onLine === false || !Object.keys(a).length) { return; }
+    enCours = true;
+    fetch(adresse, { method: "POST", body: JSON.stringify(a), credentials: "omit", keepalive: true })
+      .then(function (r) {
+        if (!r.ok) { return; }
+        var d = lire();
+        Object.keys(a).forEach(function (k) {
+          d.attente[k] = (d.attente[k] || 0) - a[k];
+          if (d.attente[k] < 1) { delete d.attente[k]; }
+        });
+        garder(d);
+      })
+      .catch(function () {})
+      .then(function () { enCours = false; });
+  }
+  var n = new Date(), jour = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate(), d = lire();
+  if (d.jours[outil] !== jour) {
+    d.jours[outil] = jour;
+    d.attente[outil] = Math.min((d.attente[outil] || 0) + 1, 31);
+    if (!garder(d)) { return; }
+  }
+  envoyer();
+  window.addEventListener("online", envoyer);
+})("horloge", "https://ayneha-ouvertures.mahamadouissiakamaiga.workers.dev");</script><!-- /ouvertures -->
 </body>
 </html>
