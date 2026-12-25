@@ -7,16 +7,18 @@
 <meta name="description" content="The free AYNEHA Keyboard SDK for Android (Kotlin): embedded keyboard, Latin to AYNEHA transliteration and system keyboard, with the 98 AYNEHA characters.">
 <meta name="author" content="Mahamadou Issiaka MAIGA (MAIGUS)">
 <meta name="theme-color" content="#0E1A30">
-<link rel="canonical" href="https://ayneha-songhay.github.io/en/developpeurs.html">
-<link rel="alternate" hreflang="fr" href="https://ayneha-songhay.github.io/developpeurs.html">
-<link rel="alternate" hreflang="en" href="https://ayneha-songhay.github.io/en/developpeurs.html">
-<link rel="alternate" hreflang="x-default" href="https://ayneha-songhay.github.io/developpeurs.html">
+<link rel="canonical" href="https://ayneha.org/en/developpeurs.html">
+<link rel="alternate" hreflang="fr" href="https://ayneha.org/developpeurs.html">
+<link rel="alternate" hreflang="en" href="https://ayneha.org/en/developpeurs.html">
+<link rel="alternate" hreflang="x-default" href="https://ayneha.org/developpeurs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AYNEHA">
 <meta property="og:title" content="AYNEHA for developers - Keyboard SDK">
 <meta property="og:description" content="The free AYNEHA Keyboard SDK for Android (Kotlin): embedded keyboard, Latin to AYNEHA transliteration and system keyboard, with the 98 AYNEHA characters.">
-<meta property="og:url" content="https://ayneha-songhay.github.io/en/developpeurs.html">
-<meta property="og:image" content="https://ayneha-songhay.github.io/assets/img/apercu.png">
+<meta property="og:url" content="https://ayneha.org/en/developpeurs.html">
+<meta property="og:image" content="https://ayneha.org/assets/img/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -24,8 +26,8 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261017180225">
-<script src="../assets/js/essai.js?v=20261017180225"></script>
+<link rel="stylesheet" href="../assets/css/site.css?v=20261225102502">
+
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -55,7 +57,7 @@
 <main id="contenu">
 <section class="page-tete">
   <div class="wrap">
-    <nav class="pages-ancres apps-nav" aria-label="App pages"><a href="ayneha-school.html">AYNEHA School</a><a href="ayneha-home.html">AYNEHA Home</a><a href="ayneha-keyboard.html">AYNEHA Keyboard</a><a href="ayneha-calc.html">AYNEHA Calc</a><a href="ayneha-horloge.html">AYNEHA Horloge</a><a href="ayneha-numconvert.html">AYNEHA NumConvert</a><a href="ayneha-carnet.html">AYNEHA Carnet</a><a href="installer-apk.html">Installing an APK</a><a href="developpeurs.html" aria-current="page">Developers</a></nav>
+    <nav class="pages-ancres apps-nav" aria-label="App pages"><a href="ayneha-school.html">AYNEHA School</a><a href="ayneha-words.html">AYNEHA Words</a><a href="ayneha-home.html">AYNEHA Home</a><a href="ayneha-keyboard.html">AYNEHA Keyboard</a><a href="ayneha-editor.html">AYNEHA Editor</a><a href="ayneha-calc.html">AYNEHA Calc</a><a href="ayneha-horloge.html">AYNEHA Horloge</a><a href="ayneha-numconvert.html">AYNEHA NumConvert</a><a href="ayneha-carnet.html">AYNEHA Carnet</a><a href="ayneha-margey.html">Margey</a><a href="installer-apk.html">Installing an APK</a><a href="developpeurs.html" aria-current="page">Developers</a></nav>
     <h1 style="margin-top:28px">For developers</h1>
     <p>Add the AYNEHA writing system to your own Android app with the AYNEHA Keyboard SDK, a free library written in Kotlin.</p>
   </div>
@@ -77,18 +79,18 @@
       <ul>
         <li>AYNEHA characters are in the Unicode Private Use Area, from U+10FF7C to U+10FFDD: each one takes two UTF-16 code units. Work with code points, never with isolated chars.</li>
         <li>For Android, these code points are "strong left-to-right": for correct right-to-left display, reverse the order of the characters before drawing them.</li>
-        <li>Never apply bold or underline to AYNEHA: to emphasise, make the text larger.</li>
+        <li>For bold, use the real bold of the Ayneha Pro 4.0 font (bold file, weight 700), never a bold faked by the software. Never apply underline to AYNEHA: it hides the diacritics below the letters.</li>
       </ul>
     </div>
     <aside>
       <div class="encadre">
         <h3>The source code</h3>
         <p class="doux">Free software: code under the GNU LGPL v3, font under the SIL OFL 1.1.</p>
-        <a class="btn" href="https://github.com/maigus223/ayneha-keyboard-sdk" rel="noopener">Open the GitHub repository</a>
+        <a class="btn" href="https://github.com/maigus223/ayneha-keyboard-sdk" rel="noopener" target="_blank">Open the GitHub repository</a>
       </div>
       <div class="encadre">
         <h3>A question?</h3>
-        <p class="doux">For a project that integrates AYNEHA, write to <a href="mailto:gwokmt2q@duck.com?subject=AYNEHA%20Keyboard%20SDK">gwokmt2q@duck.com</a>.</p>
+        <p class="doux">For a project that integrates AYNEHA, write to <a href="mailto:contact@ayneha.org?subject=AYNEHA%20Keyboard%20SDK">contact@ayneha.org</a>.</p>
         <a class="btn btn-ligne btn-petit" href="ressources.html#police">Download the font</a>
       </div>
     </aside>
@@ -114,13 +116,16 @@
           <li><a href="applications.html">Apps</a></li>
           <li><a href="lexique.html">Glossary</a></li>
           <li><a href="ressources.html">Resources</a></li>
+          <li><a href="ecritures-afrique.html">West African scripts</a></li>
           <li><a href="education.html">Teaching AYNEHA</a></li>
         </ul>
       </div>
       <div>
         <h2>Online tools</h2>
         <ul>
-          <li><a href="convertisseur.html">Latin → AYNEHA transcriber</a></li>
+          <li><a href="convertisseur.html">Latin ⇄ AYNEHA transcriber</a></li>
+          <li><a href="editeur.html">Text editor</a></li>
+          <li><a href="dico.html">Dictionary</a></li>
           <li><a href="clavier.html">Keyboard</a></li>
           <li><a href="calculatrice.html">Calculator</a></li>
           <li><a href="nombres.html">Number converter</a></li>
@@ -137,16 +142,18 @@
           <li><a href="apropos.html#soutenir">Support the AYNEHA Project</a></li>
           <li><a href="avis.html?depuis=en/developpeurs.html">Give my feedback</a></li>
           <li><a href="confidentialite.html">Privacy</a></li>
+          <li><a href="mentions-legales.html">Legal notice</a></li>
         </ul>
       </div>
       <div>
         <h2>Follow AYNEHA</h2>
         <ul>
-          <li><a href="https://aynehasonghay.blogspot.com" rel="noopener">Blog</a></li>
-          <li><a href="https://www.tiktok.com/@ayneha.songhay" rel="noopener">TikTok</a></li>
-          <li><a href="https://www.facebook.com/ayneha.songhay/" rel="noopener">Facebook</a></li>
-          <li><a href="https://x.com/ayneha_songhay" rel="noopener">X</a></li>
-          <li><a href="https://whatsapp.com/channel/0029Vb8zu22HgZWfGLpgAA2U" rel="noopener">WhatsApp channel</a></li>
+          <li><a href="https://aynehasonghay.blogspot.com" rel="noopener" target="_blank">Blog</a></li>
+          <li><a href="https://www.tiktok.com/@ayneha.songhay" rel="noopener" target="_blank">TikTok</a></li>
+          <li><a href="https://www.facebook.com/ayneha.songhay/" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a href="https://x.com/ayneha_songhay" rel="noopener" target="_blank">X</a></li>
+          <li><a href="https://whatsapp.com/channel/0029Vb8zu22HgZWfGLpgAA2U" rel="noopener" target="_blank">WhatsApp channel</a></li>
+          <li><a href="https://www.reddit.com/r/AYNEHA/" rel="noopener" target="_blank">Reddit</a></li>
         </ul>
       </div>
     </div>
@@ -157,6 +164,6 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261017180225"></script>
+<script src="../assets/js/site.js?v=20261225102502"></script>
 </body>
 </html>
