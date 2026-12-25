@@ -44,6 +44,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
     private lateinit var swipeRefresh: SwipeRefreshLayout
+    private lateinit var statut: TextView
 
     /** Mise à jour de l'application depuis ayneha.org (voir MiseAJourUi.kt). Le geste
      *  « tirer vers le bas » existe déjà (mise à jour du site) : il vérifie aussi
@@ -61,6 +62,7 @@ class MainActivity : AppCompatActivity() {
         // WebViewAssetLoader pour mapper vers le stockage interne.
         private const val LOCAL_DOMAIN = "appassets.androidplatform.net"
         private const val START_URL = "https://$LOCAL_DOMAIN/site/index.html"
+        private const val DUREE_STATUT = 4_000L
 
         // Fichiers volontairement absents de la copie locale (trop lourds) :
         // ils sont ouverts dans le navigateur, depuis le site en ligne.
@@ -76,6 +78,7 @@ class MainActivity : AppCompatActivity() {
         webView = findViewById(R.id.webView)
         swipeRefresh = findViewById(R.id.swipeRefresh)
         progressBar = findViewById(R.id.progressBar)
+        statut = findViewById(R.id.statut)
 
         assetLoader = WebViewAssetLoader.Builder()
             .setDomain(LOCAL_DOMAIN)
@@ -112,7 +115,7 @@ class MainActivity : AppCompatActivity() {
             webView.loadUrl(START_URL)
 
             if (isNetworkAvailable()) {
-                attemptBackgroundUpdate(showToastOnSuccess = false)
+                mettreAJourLeSite(demande = false)
             }
         }
     }
@@ -150,7 +153,6 @@ class MainActivity : AppCompatActivity() {
 
             override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 progressBar.visibility = View.VISIBLE
-                swipeRefresh.isRefreshing = true
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
@@ -232,7 +234,7 @@ class MainActivity : AppCompatActivity() {
         return EXTENSIONS_A_TELECHARGER.any { bas.endsWith(it) }
     }
 
-    /** https://appassets.../site/x/y.pdf  ->  https://ayneha-songhay.github.io/x/y.pdf */
+    /** https://appassets.../site/x/y.pdf  ->  https://ayneha.org/x/y.pdf */
     private fun versSiteEnLigne(uri: Uri): Uri {
         val chemin = (uri.path ?: "/").removePrefix("/site/").removePrefix("/")
         return Uri.parse(SiteRepository.REMOTE_BASE_URL + chemin)
@@ -333,53 +335,77 @@ class MainActivity : AppCompatActivity() {
             resources.getColor(R.color.ayneha_primary, theme)
         )
         swipeRefresh.setOnRefreshListener {
+            swipeRefresh.isRefreshing = false   // l'avancement est écrit en bas de l'écran
             if (isNetworkAvailable()) {
-                maj.verifier(discret = true)   // nouvelle version de l'application ?
-                lifecycleScope.launch {
-                    attemptBackgroundUpdate(showToastOnSuccess = true, showToastOnFailure = true)
-                    swipeRefresh.isRefreshing = false
-                }
+                maj.verifier(discret = true)    // nouvelle version de l'application ?
+                lifecycleScope.launch { mettreAJourLeSite(demande = true) }
             } else {
-                swipeRefresh.isRefreshing = false
-                Toast.makeText(this, getString(R.string.offline_message), Toast.LENGTH_SHORT).show()
+                afficherStatut(getString(R.string.offline_message), DUREE_STATUT)
             }
         }
     }
 
+    /** L'utilisateur a tiré l'écran : il attend une réponse, même si une mise à jour est déjà en cours. */
+    private var majDemandee = false
+
     /**
-     * Télécharge une éventuelle nouvelle version du site en arrière-plan.
-     * Ne remplace la copie locale que si le téléchargement est intégralement
-     * réussi ; en cas d'échec (mauvaise connexion), l'app continue avec la
-     * dernière version valide déjà installée, sans interruption pour
-     * l'utilisateur.
+     * Met à jour la copie locale du site (voir SiteSync) : seulement ce qui a changé, avec reprise après
+     * une coupure. La copie affichée n'est remplacée qu'à la fin.
      */
-    private suspend fun attemptBackgroundUpdate(
-        showToastOnSuccess: Boolean,
-        showToastOnFailure: Boolean = false
-    ) {
-        if (updateInProgress) return
+    private suspend fun mettreAJourLeSite(demande: Boolean) {
+        if (demande) majDemandee = true
+        if (updateInProgress) {
+            // Déjà en cours depuis l'ouverture : on le dit au lieu de ne rien faire
+            if (demande) afficherStatut(dernierAvancement ?: getString(R.string.maj_recherche))
+            return
+        }
         updateInProgress = true
+        dernierAvancement = null
+        if (demande) afficherStatut(getString(R.string.maj_recherche))
         try {
-            when (val result = SiteRepository.tryUpdateFromNetwork(this)) {
-                is SiteRepository.UpdateResult.Updated -> {
-                    webView.loadUrl(START_URL)
-                    if (showToastOnSuccess) {
-                        Toast.makeText(this, getString(R.string.connection_restored), Toast.LENGTH_SHORT).show()
-                    }
-                }
-                is SiteRepository.UpdateResult.UpToDate -> {
-                    // Rien à faire, la copie locale est déjà la plus récente.
-                }
-                is SiteRepository.UpdateResult.Failed -> {
-                    if (showToastOnFailure) {
-                        Toast.makeText(this, getString(R.string.update_failed), Toast.LENGTH_SHORT).show()
+            val resultat = SiteRepository.mettreAJour(this) { faits, total ->
+                runOnUiThread {
+                    if (updateInProgress) {
+                        dernierAvancement = getString(R.string.maj_avancement, faits, total)
+                        afficherStatut(dernierAvancement!!)
                     }
                 }
             }
+            updateInProgress = false
+            when (resultat) {
+                is SiteSync.Resultat.MisAJour -> {
+                    webView.clearCache(true)
+                    // Sans demande, on ne recharge que l'accueil : jamais une page où l'on est en train d'écrire
+                    if (majDemandee) webView.reload() else if (webView.url == START_URL) webView.reload()
+                    afficherStatut(getString(R.string.maj_faite), DUREE_STATUT)
+                }
+                is SiteSync.Resultat.DejaAJour ->
+                    if (majDemandee) afficherStatut(getString(R.string.maj_deja), DUREE_STATUT) else cacherStatut()
+                is SiteSync.Resultat.Interrompu ->
+                    if (resultat.total > 0) {
+                        afficherStatut(getString(R.string.maj_coupee, resultat.faits, resultat.total), DUREE_STATUT * 2)
+                    } else if (majDemandee) {
+                        afficherStatut(getString(R.string.maj_injoignable), DUREE_STATUT * 2)
+                    } else cacherStatut()
+            }
         } finally {
             updateInProgress = false
+            majDemandee = false
         }
     }
+
+    private var dernierAvancement: String? = null
+    private val cacher = Runnable { statut.visibility = View.GONE }
+
+    /** Écrit où en est la mise à jour, en bas de l'écran ; [duree] = 0 : reste affiché. */
+    private fun afficherStatut(texte: String, duree: Long = 0) {
+        statut.removeCallbacks(cacher)
+        statut.text = texte
+        statut.visibility = View.VISIBLE
+        if (duree > 0) statut.postDelayed(cacher, duree)
+    }
+
+    private fun cacherStatut() { statut.removeCallbacks(cacher); statut.visibility = View.GONE }
 
     private fun setupNetworkCallback() {
         val connectivityManager =
@@ -389,7 +415,7 @@ class MainActivity : AppCompatActivity() {
             override fun onAvailable(network: Network) {
                 runOnUiThread {
                     lifecycleScope.launch {
-                        attemptBackgroundUpdate(showToastOnSuccess = true)
+                        mettreAJourLeSite(demande = false)
                     }
                 }
             }
@@ -408,8 +434,8 @@ class MainActivity : AppCompatActivity() {
         val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val network = cm.activeNetwork ?: return false
         val capabilities = cm.getNetworkCapabilities(network) ?: return false
-        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-                capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        // Sans exiger « connexion vérifiée par Android » : une connexion lente n'est pas une absence de connexion
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     private fun setupBackButton() {

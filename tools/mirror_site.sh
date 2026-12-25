@@ -13,7 +13,7 @@
 
 set -euo pipefail
 
-SITE_URL="${1:-https://ayneha-songhay.github.io/}"
+SITE_URL="${1:-https://ayneha.org/}"
 DEST_DIR="$(cd "$(dirname "$0")/.." && pwd)/app/src/main/assets/site"
 TMP_DIR="$(mktemp -d)"
 

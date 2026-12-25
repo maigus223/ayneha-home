@@ -38,6 +38,27 @@
 
     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
+    <!-- Où en est la mise à jour du site -->
+    <TextView
+        android:id="@+id/statut"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/statut_bg"
+        android:elevation="6dp"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center"
+        android:minHeight="34dp"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="6dp"
+        android:textColor="@color/ayneha_text"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/btn_info"
+        app:layout_constraintEnd_toStartOf="@id/btn_info"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <!-- Bouton Confidentialité : petit "i" discret, coin bas-droit. -->
     <TextView
         android:id="@+id/btn_info"

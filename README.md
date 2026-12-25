@@ -1,7 +1,7 @@
-# AYNEHA Home - Application Android (version 2.0.0)
+# AYNEHA Home - Application Android (version 2.1.0)
 
 Application Android officielle pour le site **AYNEHA - L'alphabet Songhay**  
-URL : https://ayneha-songhay.github.io/
+URL : https://ayneha.org/
 
 ## Fonctionnalités
 
@@ -50,13 +50,23 @@ Pour un meilleur splash, remplace le contenu de `res/drawable/splash_background.
 - Cache intelligent pour le mode hors-ligne
 - Surveillance réseau pour les mises à jour automatiques
 
+## Version 2.1.0
+
+- Mise à jour du site refaite (`SiteSync.kt`) : seuls les fichiers qui ont changé sont téléchargés, et après
+  une coupure le téléchargement reprend là où il s'est arrêté. Un fichier isolé absent du site ne bloque plus tout.
+- L'avancement est écrit en bas de l'écran : « Déjà à jour », « Téléchargement 12 / 40 », « Connexion coupée... ».
+- Adresse directe https://ayneha.org/ (au lieu de passer par ayneha-songhay.github.io).
+- Une page où l'on écrit n'est plus rechargée par une mise à jour que l'on n'a pas demandée.
+- Police Ayneha Pro 4.0 et site du 25 décembre 2026 embarqués.
+- `versionCode` 4 / `versionName` 2.1.0. Essais : `./gradlew test` (SiteSyncTest).
+
 ## Version 2.0.0
 
 - Nouveau nom : **AYNEHA Home** (le nom du paquet `com.maigus.ayneha.app` ne change pas,
   les téléphones qui ont la version 1.x reçoivent donc une mise à jour normale).
 - `versionCode` 3 / `versionName` 2.0.0.
 - Site embarqué remplacé par le nouveau site AYNEHA (français et anglais, lexique,
-  Enseigner l'AYNEHA, carte, police AYNEHA Pro, plan 16 U+10FF7C-U+10FFDD).
+  Enseigner AYNEHA, carte, police AYNEHA Pro, plan 16 U+10FF7C-U+10FFDD).
 - Mise à jour réseau seulement si le site en ligne est **plus récent** que la copie locale.
 - Liens de téléchargement (PDF, police, APK) : ouverts dans le navigateur depuis le site en ligne.
 - Liens e-mail : ouverts directement dans l'application de messagerie.
