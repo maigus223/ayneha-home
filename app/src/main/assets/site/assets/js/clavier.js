@@ -244,10 +244,11 @@
     if (start !== end) {
       el.value = value.slice(0, start) + value.slice(end);
       el.selectionStart = el.selectionEnd = start;
+      el.dispatchEvent(new Event("input"));
       return;
     }
     if (start === 0) return;
-    // Retire un point de code entier (paire de substitution pour l'AYNEHA).
+    // Retire un point de code entier (paire de substitution pour AYNEHA).
     var delLen = 1;
     var lo = value.charCodeAt(start - 1);
     if (start >= 2 && lo >= 0xDC00 && lo <= 0xDFFF) {

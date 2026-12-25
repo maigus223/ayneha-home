@@ -11,7 +11,7 @@
   "use strict";
 
   var CP = {"D0": 1113980, "D1": 1113981, "D2": 1113982, "D3": 1113983, "D4": 1113984, "D5": 1113985, "D6": 1113986, "D7": 1113987, "D8": 1113988, "D9": 1113989, "B": 1113990, "P": 1113991, "M": 1113992, "F": 1113993, "W": 1113994, "D": 1113995, "T": 1113996, "N": 1113997, "L": 1113998, "R": 1113999, "S": 1114000, "Z": 1114001, "SH": 1114002, "TS": 1114003, "J": 1114004, "DJ": 1114005, "GN": 1114006, "Y": 1114007, "G": 1114008, "K": 1114009, "H": 1114010, "NG": 1114011, "A": 1114012, "E": 1114013, "I": 1114014, "O": 1114015, "U": 1114016, "A:d": 1114017, "A:n": 1114018, "E:d": 1114019, "E:n": 1114020, "E:o": 1114021, "I:d": 1114022, "I:n": 1114023, "O:d": 1114024, "O:n": 1114025, "O:o": 1114026, "U:d": 1114027, "U:n": 1114028, "B:d": 1114029, "B:m": 1114030, "P:d": 1114031, "P:m": 1114032, "M:d": 1114033, "M:m": 1114034, "F:d": 1114035, "F:m": 1114036, "W:d": 1114037, "W:m": 1114038, "D:d": 1114039, "D:m": 1114040, "T:d": 1114041, "T:m": 1114042, "N:d": 1114043, "N:m": 1114044, "L:d": 1114045, "L:m": 1114046, "R:d": 1114047, "R:m": 1114048, "S:d": 1114049, "S:m": 1114050, "Z:d": 1114051, "Z:m": 1114052, "SH:d": 1114053, "TS:d": 1114054, "J:d": 1114055, "DJ:d": 1114056, "DJ:m": 1114057, "GN:d": 1114058, "Y:d": 1114059, "Y:m": 1114060, "G:d": 1114061, "G:m": 1114062, "K:d": 1114063, "K:m": 1114064, "NG:d": 1114065, "NG:m": 1114066, "acc:nA": 1114067, "acc:nE": 1114068, "acc:nI": 1114069, "acc:nO": 1114070, "acc:nU": 1114071, "acc:oE": 1114072, "acc:oO": 1114073, "acc:d": 1114074, "acc:m": 1114075, ",": 1114076, ";": 1114077};
-  var LATIN = {"A": {"label": "A", "son": "a comme dans « papa »", "epel": "a", "lat": "a"}, "E": {"label": "E", "son": "é comme dans « été »", "epel": "e", "lat": "e"}, "I": {"label": "I", "son": "i comme dans « lit »", "epel": "i", "lat": "i"}, "O": {"label": "O", "son": "o comme dans « mot »", "epel": "o", "lat": "o"}, "U": {"label": "U", "son": "ou comme dans « loup »", "epel": "u", "lat": "u"}, "B": {"label": "B", "son": "b comme dans « bol »", "epel": "ba", "lat": "b"}, "P": {"label": "P", "son": "p comme dans « pain »", "epel": "pa", "lat": "p"}, "M": {"label": "M", "son": "m comme dans « mur »", "epel": "ma", "lat": "m"}, "F": {"label": "F", "son": "f comme dans « fer »", "epel": "fa", "lat": "f"}, "W": {"label": "W", "son": "w comme dans « oui »", "epel": "wa", "lat": "w"}, "D": {"label": "D", "son": "d comme dans « dé »", "epel": "da", "lat": "d"}, "T": {"label": "T", "son": "t comme dans « tas »", "epel": "ta", "lat": "t"}, "N": {"label": "N", "son": "n comme dans « nid »", "epel": "na", "lat": "n"}, "L": {"label": "L", "son": "l comme dans « lac »", "epel": "la", "lat": "l"}, "R": {"label": "R", "son": "r roulé", "epel": "ra", "lat": "r"}, "S": {"label": "S", "son": "s toujours sourd, comme dans « sel »", "epel": "sa", "lat": "s"}, "Z": {"label": "Z", "son": "z comme dans « zèbre »", "epel": "za", "lat": "z"}, "SH": {"label": "Ʃ", "son": "ch comme dans « chat »", "epel": "sha", "lat": "sh"}, "TS": {"label": "TƩ", "son": "tch comme dans « tchèque »", "epel": "tcha", "lat": "tch"}, "J": {"label": "J", "son": "j comme dans « jour »", "epel": "ja", "lat": "j"}, "DJ": {"label": "DJ", "son": "dj comme dans « djembé »", "epel": "dja", "lat": "dj"}, "GN": {"label": "Ɲ", "son": "gn comme dans « agneau »", "epel": "ɲa", "lat": "ɲ"}, "Y": {"label": "Y", "son": "y comme dans « yeux »", "epel": "ya", "lat": "y"}, "G": {"label": "G", "son": "g toujours dur, comme dans « gare »", "epel": "ga", "lat": "g"}, "K": {"label": "K", "son": "k comme dans « kilo »", "epel": "ka", "lat": "k"}, "H": {"label": "H", "son": "h toujours prononcé (aspiré)", "epel": "ha", "lat": "h"}, "NG": {"label": "Ŋ", "son": "ng comme dans l'anglais « sing »", "epel": "ŋa", "lat": "ŋ"}};
+  var LATIN = {"A": {"label": "A", "son": "a comme dans « papa »", "epel": "a", "lat": "a"}, "E": {"label": "E", "son": "é comme dans « été »", "epel": "e", "lat": "e"}, "I": {"label": "I", "son": "i comme dans « lit »", "epel": "i", "lat": "i"}, "O": {"label": "O", "son": "o comme dans « mot »", "epel": "o", "lat": "o"}, "U": {"label": "U", "son": "ou comme dans « loup »", "epel": "u", "lat": "u"}, "B": {"label": "B", "son": "b comme dans « bol »", "epel": "ba", "lat": "b"}, "P": {"label": "P", "son": "p comme dans « pain »", "epel": "pa", "lat": "p"}, "M": {"label": "M", "son": "m comme dans « mur »", "epel": "ma", "lat": "m"}, "F": {"label": "F", "son": "f comme dans « fer »", "epel": "fa", "lat": "f"}, "W": {"label": "W", "son": "w comme dans « oui »", "epel": "wa", "lat": "w"}, "D": {"label": "D", "son": "d comme dans « dé »", "epel": "da", "lat": "d"}, "T": {"label": "T", "son": "t comme dans « tas »", "epel": "ta", "lat": "t"}, "N": {"label": "N", "son": "n comme dans « nid »", "epel": "na", "lat": "n"}, "L": {"label": "L", "son": "l comme dans « lac »", "epel": "la", "lat": "l"}, "R": {"label": "R", "son": "r roulé", "epel": "ra", "lat": "r"}, "S": {"label": "S", "son": "s toujours sourd, comme dans « sel »", "epel": "sa", "lat": "s"}, "Z": {"label": "Z", "son": "z comme dans « zèbre »", "epel": "za", "lat": "z"}, "SH": {"label": "Ʃ", "son": "ch comme dans « chat »", "epel": "sha", "lat": "sh"}, "TS": {"label": "TƩ", "son": "tch comme dans « tchèque »", "epel": "tcha", "lat": "tch"}, "J": {"label": "J", "son": "j comme dans « jour »", "epel": "ja", "lat": "j"}, "DJ": {"label": "DJ", "son": "dj comme dans « djembé »", "epel": "dja", "lat": "dj"}, "GN": {"label": "Ɲ", "son": "gn comme dans « agneau »", "epel": "ɲa", "lat": "ɲ"}, "Y": {"label": "Y", "son": "y comme dans « yaourt »", "epel": "ya", "lat": "y"}, "G": {"label": "G", "son": "g toujours dur, comme dans « gare »", "epel": "ga", "lat": "g"}, "K": {"label": "K", "son": "k comme dans « kilo »", "epel": "ka", "lat": "k"}, "H": {"label": "H", "son": "h toujours prononcé (aspiré)", "epel": "ha", "lat": "h"}, "NG": {"label": "Ŋ", "son": "ng comme dans l'anglais « sing »", "epel": "ŋa", "lat": "ŋ"}};
 
   function ch(name) { return String.fromCodePoint(CP[name]); }
 
@@ -97,6 +97,15 @@
         if (!nx || nx.t !== "V") tk.m = "m";
       }
     }
+    /* Règle de l'auteur (21 déc. 2026), en début de mot, n devant une consonne :
+       nb -> mb, np -> mp (nbala -> mbala) ; nm -> mm ;
+       n devant toute autre consonne -> ŋ (nw -> ŋw, ng -> ŋg, nt -> ŋt, nl -> ŋl, ns -> ŋs, nc -> ŋc, nr -> ŋr, nd -> ŋd). */
+    if (tokens.length > 1 && tokens[0].t === "C" && tokens[0].b === "N" && tokens[0].m === "m" && tokens[1].t === "C") {
+      var b1 = tokens[1].b;
+      if (b1 === "B" || b1 === "P") tokens[0].b = "M";
+      else if (b1 === "M") { if (tokens[1].m === null) tokens[1].m = "d"; tokens[1].r = tokens[0].r + tokens[1].r; tokens.shift(); }
+      else tokens[0].b = "NG";
+    }
     return tokens;
   }
 
@@ -179,6 +188,34 @@
     }).join("");
   }
 
+  /* ---------- Transcription AYNEHA -> latin (version 4.0 du transcripteur) ----------
+     Chaque caractère AYNEHA donne une seule forme latine, celle du lexique :
+     nasalisées ã ẽ ĩ õ ũ, ouvertes ɛ ɔ, doubles = lettre doublée, muette = consonne seule,
+     Ʃ = sh, TƩ = c, DJ = dj, Ɲ = ɲ, Ŋ = ŋ. */
+  var LAT_BASE = { A: "a", E: "e", I: "i", O: "o", U: "u", B: "b", P: "p", M: "m", F: "f", W: "w", D: "d", T: "t",
+    N: "n", L: "l", R: "r", S: "s", Z: "z", SH: "sh", TS: "c", J: "j", DJ: "dj", GN: "ɲ", Y: "y", G: "g", K: "k", H: "h", NG: "ŋ" };
+  var LAT_DOUBLE = { SH: "shsh", TS: "cc", DJ: "djdj" };
+  var LAT_NASAL = { A: "ã", E: "ẽ", I: "ĩ", O: "õ", U: "ũ" };
+  var LAT_OPEN = { E: "ɛ", O: "ɔ" };
+  var NOM = null;
+  function toLatin(input) {
+    if (!NOM) { NOM = {}; Object.keys(CP).forEach(function (k) { NOM[CP[k]] = k; }); }
+    var src = String(input).replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "");
+    return Array.from(src).map(function (c) {
+      if (c === "\u2E2E") return "?";
+      var name = NOM[c.codePointAt(0)];
+      if (!name) return c;
+      if (name === "," || name === ";") return name;
+      if (/^D\d$/.test(name)) return name.slice(1);
+      if (name.indexOf("acc:") === 0) return "";
+      var p = name.split(":"), b = p[0], m = p[1];
+      if (m === "n") return LAT_NASAL[b];
+      if (m === "o") return LAT_OPEN[b];
+      if (m === "d") return LAT_DOUBLE[b] || (LAT_BASE[b] + LAT_BASE[b]);
+      return LAT_BASE[b];
+    }).join("");
+  }
+
   /* Ordre visuel d'une ligne (pour le dessin sur canvas, qui ignore bidi-override). */
   var MIRROR = { "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "«": "»", "»": "«", "<": ">", ">": "<" };
   function visualLine(line) {
@@ -224,7 +261,7 @@
       });
       ctx.fillStyle = "#7A8296";
       ctx.font = '24px Jost, sans-serif';
-      ctx.fillText(window.AynehaApp ? "ayneha-songhay.github.io" : (location.hostname || "ayneha-songhay.github.io"), marge, c.height - 36);
+      ctx.fillText("ayneha.org", marge, c.height - 36);
       /* Dans l'application AYNEHA Home (WebView), le téléchargement d'un blob est
          impossible : l'application enregistre l'image elle-même dans Pictures/AYNEHA. */
       if (window.AynehaApp && window.AynehaApp.enregistrerImage) {
@@ -246,6 +283,6 @@
 
   window.Ayneha = {
     CP: CP, ch: ch, digits: digits, transcribe: transcribe, explain: explain,
-    tokenName: tokenName, forPaste: forPaste, visualLine: visualLine, enImage: enImage
+    tokenName: tokenName, forPaste: forPaste, toLatin: toLatin, visualLine: visualLine, enImage: enImage
   };
 })();

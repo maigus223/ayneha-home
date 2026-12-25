@@ -1,7 +1,7 @@
 /* AYNEHA - convertisseur de nombres : AYNEHA, N'Ko, Adlam, Dogon NÈNÈ, arabe et français.
    Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
    SPDX-License-Identifier: GPL-3.0-or-later
-   Version web d'AYNEHA NumConvert (mêmes tables de chiffres que l'application) :
+   Version web de AYNEHA NumConvert (mêmes tables de chiffres que l'application) :
    jusqu'à 17 chiffres, séparateurs de milliers.
    En AYNEHA, en N'Ko, en adlam et en Dogon NÈNÈ, le premier chiffre est à droite.
    Chiffres Dogon NÈNÈ : écriture de Yahya Sékou Salah GUINDO (police DogonNene,
@@ -58,7 +58,7 @@
     var h2 = Math.floor(R / 100), r2 = R % 100;
     if (h2) p.push(cent(h2));
     if (r2) p.push(deux(r2));
-    return p.join(" nda ");
+    return p.join(" ŋda ");
   }
   window.AynehaNombresSonghay = enLettres;
 
